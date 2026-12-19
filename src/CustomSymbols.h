@@ -4,7 +4,7 @@
  *  characters. These can be used by displaying ASCII values 0x00-0x07, called
  *  symbolCode in this module.
  * This library allows defining up to 32 custom characters, with ASCII values
- *  starting at 0x80, the symbols.
+ *  starting at 0x80, these are the symbols.
  * The function cs_getSymbolCode replaces symbol with its symbolCode.
  *
  * NOTE that this does NOT allow showing more that 8 custom characters AT THE
@@ -19,6 +19,8 @@
  *  symbolId = the offset of the symbol, i.e. the index of the symbol in the
  *              array of symbols
  *
+ * CharTypes.h contains unsigned char types that allow 0x80+ characters.
+ *
  * NOTE: this module is not thread safe nor re-entrant.
  */
 
@@ -27,8 +29,10 @@
 
 #include <stdint.h>
 
+#include "CharTypes.h"
+
 #define CS_FIRST_SYMBOL 0x80    // beyond the standard character set
-#define CS_MAX_NUM_SYMBOLS 32
+#define CS_MAX_NUM_SYMBOLS 48
 
 
 /* Initialisation must once, before using cs_getSymbolCode.
@@ -42,7 +46,7 @@ void cs_initSymbols(const uint8_t numSymbols,
 /* Returns the ascii value between 0x00 and 0x07 that corresponds to the CGRAM
  *  position in the display where symbol is stored.
  */
-uint8_t cs_getSymbolCode(const uint8_t symbol);
+uint8_t cs_getSymbolCode(const char8 symbol);
 
 /* Used to avoid errors in test code. Not intended to use in production code.
  */

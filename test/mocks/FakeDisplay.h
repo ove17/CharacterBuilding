@@ -23,4 +23,7 @@ uint8_t getCreateCustomCharCallCount(void);
 
 void dumpDisplay();
 
+#include "CharTypes.h"
+uint8_t getSymbolCode(const char8 charAscii);
+
 #endif

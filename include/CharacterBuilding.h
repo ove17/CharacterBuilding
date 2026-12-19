@@ -30,6 +30,9 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+#include "CharTypes.h"
+
+#define CB_FIRST_SYMBOL 0x80
 
 /* Initialises the display hardware, sets up the custom symbols (if any) and
  *  clears the display.
@@ -39,6 +42,11 @@
  */
 void CB_initDisplay(const uint8_t numSymbols,
                     const uint8_t *symbolData);
+
+/* Intended for testing: the display cannot be used after calling and needs
+ * re-initialising first.
+ */
+void CB_closeDisplay(void);
 
 /* Clears the entire display and moves the cursor to the top-left corner.
  */
@@ -54,7 +62,7 @@ void CB_setCursorAt(const uint8_t row,
  *  is a symbol, it is replaced with its (ascii) symbolCode.
  * After writing, the cursor moves to the next cursor position.
  */
-void CB_writeChar(const char charAscii);
+void CB_writeChar(char8 charAscii);
 
 /* Writes [numChars] characters of a string, starting at the current cursor
  *  position. If a '\0' is found before [numChars] the remaining positions are
@@ -62,24 +70,34 @@ void CB_writeChar(const char charAscii);
  * After writing the last character, the cursor moves to the next cursor
  *  position.
  */
-void CB_writeString(const char charArray[],
+void CB_writeString(const char8 *charArray,
                     const uint8_t numChars);
 
 /* Writes a single character to [row],[column]. If the character is a symbol,
  *  it is replaced with its (ascii) symbolCode.
  * After writing, the cursor moves to the next cursor position.
  */
-void CB_writeCharAt(const char charAscii,
+void CB_writeCharAt(const char8 charAscii,
                     const uint8_t row,
                     const uint8_t column);
+
+/* Writes numChars characters to [row],[column]. If the character is a symbol,
+ *  it is replaced with its (ascii) symbolCode.
+ * After writing, the cursor moves to the next cursor position.
+ */
+void CB_writeCharsAt(const char8 charAscii,
+                     const uint8_t numChars,
+                     const uint8_t row,
+                     const uint8_t column);
 
 /* Writes [numChars] characters of a string, starting at [row],[column]. If a
  *  '\0' is found before [numChars], the remaining positions are filled with
  *  spaces.
  * After writing the last character, the cursor moves to the next cursor
  *  position.
+ * The string may include symbols (>= \x80)
  */
-void CB_writeStringAt(const char charArray[],
+void CB_writeStringAt(const char8 *charArray,
                       const uint8_t numChars,
                       const uint8_t row,
                       const uint8_t column);

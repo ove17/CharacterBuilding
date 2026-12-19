@@ -17,11 +17,11 @@
 typedef struct {
     uint8_t row;
     uint8_t col;
-} cursor_t;
+} cursorT;
 
 
 static char FakeDisplay[DD_NUM_ROWS * DD_NUM_COLUMNS];
-static cursor_t Cursor;
+static cursorT Cursor;
 
 static uint8_t LastCreatedSymbolCode = 0;
 static const uint8_t *LastCreatedSymbolData = NULL;
@@ -29,7 +29,7 @@ static uint8_t CreateCustomCharCallCount = 0;
 
 
 void DD_displayInit(void) {
-    Cursor = (cursor_t){.row = 0xFF, .col = 0xFF};
+    Cursor = (cursorT){.row = 0xFF, .col = 0xFF};
     LastCreatedSymbolCode = 0;
     CreateCustomCharCallCount = 0;
 }
@@ -51,7 +51,7 @@ void DD_displayClear(void) {
 
 void DD_displaySetCursorAt(const uint8_t row,
                            const uint8_t column) {
-    Cursor = (cursor_t){.row = row, .col = column};
+    Cursor = (cursorT){.row = row, .col = column};
 }
 
 
@@ -127,4 +127,11 @@ void dumpDisplay() {
         printf("|\n");
     }
     printf("\n");
+}
+
+//TODO: test if this works, also when using charAscii > 7
+#include "CharTypes.h"
+#include "CustomSymbols.h"
+uint8_t getSymbolCode(const char8 charAscii) {
+    return cs_getSymbolCode(charAscii);
 }
